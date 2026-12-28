@@ -38,6 +38,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v5
+      - name: Test the screens
+        run: .github/run.sh ./gradlew :shared:iosSimulatorArm64Test
       - name: Build
         working-directory: iosApp
-        run: ../.github/run.sh xcodebuild -scheme iosApp -configuration Debug -sdk iphonesimulator -arch arm64 CODE_SIGNING_ALLOWED=NO
+        run: ../.github/run.sh xcodebuild -scheme iosApp -configuration Debug -sdk iphonesimulator -arch arm64 -derivedDataPath build CODE_SIGN_IDENTITY=-
+      - name: Check that the app opens and stays open
+        run: .github/run.sh .github/open-ios-app.sh

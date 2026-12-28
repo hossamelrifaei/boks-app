@@ -62,6 +62,9 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)
         }
+        iosTest.dependencies {
+            implementation(libs.compose.ui.test)
+        }
         getByName("androidHostTest").dependencies {
             implementation(libs.kotlin.test.junit)
         }
