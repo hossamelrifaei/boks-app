@@ -1,19 +1,16 @@
 package com.hossamelrifaei.boks.ui
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.hossamelrifaei.boks.data.AccountRepository
 import com.hossamelrifaei.boks.data.ApiException
 import com.hossamelrifaei.boks.resources.Res
 import com.hossamelrifaei.boks.resources.code_sent
 import com.hossamelrifaei.boks.resources.error_wrong_code
 import com.hossamelrifaei.boks.resources.error_wrong_login
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 
 /** What the user typed. Shared by the screens and kept in memory only. */
@@ -101,22 +98,18 @@ class AuthViewModel(private val account: AccountRepository) : ViewModel() {
 
     private fun email() = state.value.email.trim()
 
-    private fun fail(message: StringResource) = _state.update { it.copy(error = message) }
+    private fun fail(message: StringResource) {
+        _state.update { it.copy(error = message) }
+    }
 
     private fun submit(problem: StringResource?, action: suspend () -> Unit) {
         if (state.value.busy) return
         if (problem != null) return fail(problem)
         _state.update { it.copy(busy = true, error = null, notice = null) }
-        viewModelScope.launch {
-            try {
-                action()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                fail(errorMessage(e))
-            } finally {
-                _state.update { it.copy(busy = false) }
-            }
-        }
+        runRequest(
+            onError = ::fail,
+            onEnd = { _state.update { it.copy(busy = false) } },
+            action = action,
+        )
     }
 }

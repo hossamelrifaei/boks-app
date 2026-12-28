@@ -43,4 +43,72 @@
     <string name="error_password">Use 10 to 128 characters.</string>
     <string name="error_code">The code has 8 digits.</string>
     <string name="error_phone">Include the country code, like +628123456789.</string>
+    <string name="app_title">Boks</string>
+    <string name="home_text">All your properties in one place.</string>
+    <string name="my_properties">My properties</string>
+    <string name="add_property">Add property</string>
+    <string name="edit_property">Edit property</string>
+    <string name="edit">Edit</string>
+    <string name="no_properties">No properties yet. Press + to add your first one.</string>
+    <string name="property_name">Name</string>
+    <string name="property_name_hint">Something you will recognise, like Marina flat</string>
+    <string name="location">Location</string>
+    <string name="type">Type</string>
+    <string name="type_apartment">Apartment</string>
+    <string name="type_villa">Villa</string>
+    <string name="type_townhouse">Townhouse</string>
+    <string name="type_land">Land</string>
+    <string name="type_commercial">Commercial</string>
+    <string name="type_other">Other</string>
+    <string name="status">Status</string>
+    <string name="status_rented">Rented</string>
+    <string name="status_vacant">Vacant</string>
+    <string name="status_owner">I live here</string>
+    <string name="area">Area (optional)</string>
+    <string name="area_hint">Like Dubai Marina</string>
+    <string name="address">Building or street (optional)</string>
+    <string name="unit">Unit number (optional)</string>
+    <string name="size">Size in sq ft (optional)</string>
+    <string name="purchase_price_field">Purchase price in %1$s (optional)</string>
+    <string name="purchase_date_field">Purchase date (optional)</string>
+    <string name="current_value_field">Estimated value today in %1$s (optional)</string>
+    <string name="choose_date">Choose a date</string>
+    <string name="clear">Clear</string>
+    <string name="ok">OK</string>
+    <string name="label_area">Area</string>
+    <string name="label_address">Building or street</string>
+    <string name="label_unit">Unit number</string>
+    <string name="label_size">Size</string>
+    <string name="size_both">%1$s sq ft (%2$s m²)</string>
+    <string name="label_purchase_price">Purchase price</string>
+    <string name="label_purchase_date">Purchase date</string>
+    <string name="label_current_value">Estimated value</string>
+    <string name="label_gain">Change since purchase</string>
+    <string name="value_history">Value history</string>
+    <string name="no_values">No estimates yet.</string>
+    <string name="add_value">Add an estimate</string>
+    <string name="value_amount">Value in %1$s</string>
+    <string name="value_date">Date of the estimate</string>
+    <string name="delete_property">Delete property</string>
+    <string name="delete_property_text">This permanently deletes %1$s and its value history.</string>
+    <string name="error_property_name">Enter a name of up to 100 characters.</string>
+    <string name="error_too_long">One of the fields is too long.</string>
+    <string name="error_money">Enter an amount like 1,250,000.</string>
+    <string name="error_size">Enter the size as a whole number, like 920.</string>
+    <string name="error_limit">You have reached the limit for this.</string>
+    <string name="error_property_gone">This property no longer exists.</string>
+    <string-array name="months">
+        <item>Jan</item>
+        <item>Feb</item>
+        <item>Mar</item>
+        <item>Apr</item>
+        <item>May</item>
+        <item>Jun</item>
+        <item>Jul</item>
+        <item>Aug</item>
+        <item>Sep</item>
+        <item>Oct</item>
+        <item>Nov</item>
+        <item>Dec</item>
+    </string-array>
 </resources>

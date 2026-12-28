@@ -7,14 +7,14 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.hossamelrifaei.boks.data.SessionState
 import com.hossamelrifaei.boks.ui.AuthFlow
 import com.hossamelrifaei.boks.ui.AuthViewModel
-import com.hossamelrifaei.boks.ui.ProfileScreen
-import com.hossamelrifaei.boks.ui.ProfileViewModel
+import com.hossamelrifaei.boks.ui.SignedInFlow
 
 private val LightColors = lightColorScheme(
     primary = Color(0xFF1F5F5B),
@@ -34,13 +34,8 @@ fun App(container: AppContainer) {
                 SessionState.SignedOut ->
                     AuthFlow(viewModel { AuthViewModel(container.account) })
 
-                is SessionState.SignedIn ->
-                    // A new key for each login, so one user never sees another's data.
-                    ProfileScreen(
-                        viewModel(key = "profile-${current.number}") {
-                            ProfileViewModel(container.account)
-                        },
-                    )
+                // A new key for each login, so one user never sees another's data.
+                is SessionState.SignedIn -> key(current.number) { SignedInFlow(container) }
             }
         }
     }
