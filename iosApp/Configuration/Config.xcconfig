@@ -1,0 +1,8 @@
+// Your Apple team ID. Needed only to run on a real iPhone or to publish.
+TEAM_ID=
+// Permanent once the app is on the App Store.
+BUNDLE_ID=com.hossamelrifaei.boks
+APP_NAME=Boks
+// The backend. $() is needed because // would start a comment.
+// This address works in the iOS simulator. Change it before publishing.
+API_URL=http:/$()/localhost:3000
