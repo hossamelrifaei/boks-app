@@ -1,5 +1,6 @@
 package com.hossamelrifaei.boks.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,7 +33,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +54,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextGeometricTransform
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -223,14 +222,13 @@ private fun TopBar(
             )
         }
     }
-    Text(
-        "BOKS.",
-        Modifier.weight(1f).padding(start = 8.dp),
-        fontSize = 28.sp,
-        fontWeight = FontWeight.Black,
-        letterSpacing = (-1.2).sp,
-        style = LocalTextStyle.current.copy(textGeometricTransform = TextGeometricTransform(1.15f)),
-    )
+    Box(Modifier.weight(1f).padding(start = 8.dp)) {
+        Image(
+            painterResource(Res.drawable.boks_logo),
+            stringResource(Res.string.logo),
+            Modifier.height(22.dp),
+        )
+    }
     Box {
         IconButton(onBell) {
             Icon(painterResource(Res.drawable.ic_bell), stringResource(Res.string.notifications))
