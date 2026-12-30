@@ -20,11 +20,11 @@ import com.hossamelrifaei.boks.resources.*
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun ProfileScreen(model: ProfileViewModel) {
+fun ProfileScreen(model: ProfileViewModel, onBack: () -> Unit) {
     val state by model.state.collectAsStateWithLifecycle()
     var deleting by remember { mutableStateOf(false) }
 
-    FormPage(stringResource(Res.string.profile)) {
+    BarPage(stringResource(Res.string.profile), onBack) {
         val email = state.email
         if (email == null) {
             if (state.busy) CircularProgressIndicator()

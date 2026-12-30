@@ -5,6 +5,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -88,6 +89,8 @@ class AppTest {
         type("Code", "12345678")
         press("Verify")
 
+        waitFor("My properties")
+        press("Profile")
         waitFor("sam@example.com")
         press("Log out")
         waitFor("Forgot password?")
@@ -95,6 +98,50 @@ class AppTest {
             listOf("POST /auth/register", "POST /auth/verify-email", "GET /me", "POST /auth/logout"),
             requests,
         )
+    }
+
+    @Test
+    fun addsAPropertyAndOpensIt() = runComposeUiTest {
+        var saved = false
+        val property =
+            """{"id":"p1","name":"Marina flat","type":"APARTMENT","status":"RENTED","countryCode":"AE","city":"Dubai","area":"Dubai Marina","address":null,"unitNumber":null,"sizeSqm":"85.47","currency":"AED","purchasePrice":"1250000","purchaseDate":"2021-03-15","currentValue":{"id":"v1","amount":"1600000","valuedOn":"2026-12-28"}}"""
+        val app = container { path ->
+            when (path) {
+                "/auth/login" -> TOKENS to HttpStatusCode.OK
+                "/properties" -> (if (saved) "[$property]" else "[]") to HttpStatusCode.OK
+                "/properties/p1" -> property to HttpStatusCode.OK
+                "/properties/p1/valuations" -> "[]" to HttpStatusCode.OK
+                else -> "{}" to HttpStatusCode.NotFound
+            }
+        }
+        setContent { App(app) }
+
+        waitFor("Forgot password?")
+        type("Email", "sam@example.com")
+        type("Password", "a long password")
+        press("Log in")
+        waitFor("My properties")
+        press("My properties")
+        waitFor("No properties yet. Press + to add your first one.")
+        onNodeWithContentDescription("Add property").performClick()
+
+        waitFor("Location: Dubai")
+        press("Save")
+        waitFor("Enter a name of up to 100 characters.")
+        type("Name", "Marina flat")
+        press("Rented")
+        type("Purchase price in AED (optional)", "1,250,000")
+        saved = true
+        press("Save")
+
+        waitFor("AED 1,600,000")
+        assertEquals(1, requests.count { it == "POST /properties" })
+        press("Marina flat")
+        waitFor("+AED 350,000 (+28.0%)")
+        onNodeWithText("15 Mar 2021").assertExists()
+        press("Edit")
+        waitFor("Edit property")
+        waitFor("1,250,000")
     }
 
     @Test
