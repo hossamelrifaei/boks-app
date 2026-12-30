@@ -68,6 +68,10 @@ class AppTest {
     private fun ComposeUiTest.press(label: String) =
         onNode(hasText(label) and hasClickAction()).performScrollTo().performClick()
 
+    /** The bottom bar does not scroll, so there is nothing to scroll to. */
+    private fun ComposeUiTest.pressTab(label: String) =
+        onNode(hasText(label) and hasClickAction()).performClick()
+
     private fun ComposeUiTest.waitFor(text: String) =
         waitUntilAtLeastOneExists(hasText(text), timeoutMillis = 10_000)
 
@@ -181,9 +185,9 @@ class AppTest {
         waitUntil(timeoutMillis = 10_000) {
             "PATCH /actions/a1" in requests && requests.count { it == "GET /home" } == 2
         }
-        press("News")
+        pressTab("News")
         waitFor("Coming soon.")
-        press("Home")
+        pressTab("Home")
         waitFor("Welcome, Sam.")
     }
 

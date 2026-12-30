@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.hossamelrifaei.boks.resources.Res
 import com.hossamelrifaei.boks.resources.dm_sans_black
 import com.hossamelrifaei.boks.resources.dm_sans_bold
@@ -57,7 +58,8 @@ internal fun BoksTheme(content: @Composable () -> Unit) {
         Font(Res.font.dm_sans_bold, FontWeight.Bold),
         Font(Res.font.dm_sans_black, FontWeight.Black),
     )
-    fun TextStyle.sans() = copy(fontFamily = sans)
+    // Material's wide letter spacing does not suit this font.
+    fun TextStyle.sans() = copy(fontFamily = sans, letterSpacing = 0.sp)
     val base = Typography()
     MaterialTheme(
         colorScheme = Colors,

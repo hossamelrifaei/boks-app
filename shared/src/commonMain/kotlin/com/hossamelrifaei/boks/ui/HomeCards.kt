@@ -59,9 +59,13 @@ private val CardShape = RoundedCornerShape(14.dp)
 private val PillShape = RoundedCornerShape(9.dp)
 
 @Composable
-private fun CreamCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) =
-    Surface(modifier.fillMaxWidth(), CardShape, color = Cream, contentColor = Navy) {
-        Column(Modifier.padding(16.dp), content = content)
+private fun CreamCard(
+    color: Color = Cream,
+    background: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) =
+    Surface(Modifier.fillMaxWidth(), CardShape, color, contentColor = Navy) {
+        Column(background.fillMaxWidth().padding(16.dp), content = content)
     }
 
 @Composable
@@ -181,9 +185,10 @@ internal fun InsightCards(insights: List<Insight>, onProperty: (String) -> Unit)
         // The list can get shorter while the last page is still on screen.
         val insight = insights.getOrNull(page) ?: return@HorizontalPager
         CreamCard(
-            Modifier.heightIn(min = 190.dp).clip(CardShape).drawBehind {
+            color = Color.White,
+            background = Modifier.heightIn(min = 190.dp).drawBehind {
                 val center = Offset(size.width - 24.dp.toPx(), size.height / 2)
-                drawCircle(Color(0xFFF5F4E9), 84.dp.toPx(), center)
+                drawCircle(Color(0xFFFAF9F1), 84.dp.toPx(), center)
                 drawCircle(LineOnCream, 84.dp.toPx(), center, style = Stroke(1.dp.toPx()))
                 drawCircle(LineOnCream, 52.dp.toPx(), center, style = Stroke(1.dp.toPx()))
             },

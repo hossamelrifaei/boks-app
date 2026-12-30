@@ -11,9 +11,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
@@ -30,6 +32,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -51,7 +54,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextGeometricTransform
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -142,7 +146,7 @@ private fun Content(
         Overline(todayText(), Gold)
         Spacer(Modifier.height(12.dp))
         Text(
-            stringResource(Res.string.welcome, home.displayName.trim().substringBefore(' ')),
+            stringResource(Res.string.welcome, firstName(home.displayName)),
             Modifier.semantics { heading() },
             fontSize = 28.sp,
             lineHeight = 34.sp,
@@ -225,6 +229,7 @@ private fun TopBar(
         fontSize = 28.sp,
         fontWeight = FontWeight.Black,
         letterSpacing = (-1.2).sp,
+        style = LocalTextStyle.current.copy(textGeometricTransform = TextGeometricTransform(1.15f)),
     )
     Box {
         IconButton(onBell) {
@@ -273,39 +278,67 @@ private fun ComingSoon(tab: Tab) = Column(
 private val BarShape = RoundedCornerShape(36.dp)
 
 @Composable
-private fun BottomBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier) = Row(
-    modifier.navigationBarsPadding().padding(horizontal = 8.dp, vertical = 8.dp)
-        .widthIn(max = 600.dp).fillMaxWidth()
-        .background(Brush.horizontalGradient(listOf(Color(0xF7667078), Color(0xF7233444))), BarShape)
-        .border(1.dp, Color(0x66FFFFFF), BarShape)
-        .padding(4.dp),
-    verticalAlignment = Alignment.CenterVertically,
+private fun BottomBar(selected: Tab, onSelect: (Tab) -> Unit, modifier: Modifier) = Box(
+    // Fades the page out, so the phone's own buttons stay readable below the bar.
+    modifier.fillMaxWidth()
+        .background(Brush.verticalGradient(0f to Color.Transparent, 0.5f to Navy))
+        .navigationBarsPadding()
+        .padding(start = 8.dp, end = 8.dp, top = 24.dp, bottom = 8.dp),
+    contentAlignment = Alignment.Center,
 ) {
-    Tab.entries.forEach { tab ->
-        val active = tab == selected
-        val shape = if (tab == Tab.AI) CircleShape else RoundedCornerShape(30.dp)
-        val background = when {
-            tab == Tab.AI -> Navy
-            active -> Color(0x40FFFFFF)
-            else -> Color.Transparent
+    Row(
+        Modifier.widthIn(max = 600.dp).fillMaxWidth()
+            .background(Brush.horizontalGradient(listOf(Color(0xFF667078), Color(0xFF233444))), BarShape)
+            .border(1.dp, Color(0x66FFFFFF), BarShape)
+            .padding(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Tab.entries.forEach { tab ->
+            val active = tab == selected
+            if (tab == Tab.AI) {
+                // Larger than the bar, so it stands out above and below it.
+                Box(Modifier.weight(1f).height(56.dp), contentAlignment = Alignment.Center) {
+                    TabButton(
+                        tab,
+                        active,
+                        onSelect,
+                        Modifier.requiredSize(70.dp).clip(CircleShape).background(Navy)
+                            .border(1.dp, Color(0x40FFFFFF), CircleShape),
+                    )
+                }
+            } else {
+                // The longest name gets more room.
+                TabButton(
+                    tab,
+                    active,
+                    onSelect,
+                    Modifier.weight(if (tab == Tab.LAUNCHES) 1.4f else 1f)
+                        .heightIn(min = 56.dp)
+                        .clip(RoundedCornerShape(30.dp))
+                        .background(if (active) Color(0x33FFFFFF) else Color.Transparent),
+                )
+            }
         }
-        val color = if (active) Color(0xFFF1E3BC) else Cream
-        Column(
-            Modifier.weight(1f).clip(shape).background(background)
-                .selectable(active, role = Role.Tab) { onSelect(tab) }
-                .padding(vertical = 10.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Icon(painterResource(tab.icon), contentDescription = null, tint = color)
-            Text(
-                stringResource(tab.label),
-                color = color,
-                fontSize = 11.sp,
-                lineHeight = 14.sp,
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-            )
-        }
+    }
+}
+
+@Composable
+private fun TabButton(tab: Tab, active: Boolean, onSelect: (Tab) -> Unit, modifier: Modifier) {
+    val color = if (active) Color(0xFFF1E3BC) else Cream
+    Column(
+        modifier.selectable(active, role = Role.Tab) { onSelect(tab) },
+        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(painterResource(tab.icon), contentDescription = null, tint = color)
+        Text(
+            stringResource(tab.label),
+            color = color,
+            fontSize = 11.sp,
+            lineHeight = 14.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }

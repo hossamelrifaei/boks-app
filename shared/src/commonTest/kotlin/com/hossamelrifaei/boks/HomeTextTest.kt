@@ -1,5 +1,6 @@
 package com.hossamelrifaei.boks
 
+import com.hossamelrifaei.boks.ui.firstName
 import com.hossamelrifaei.boks.ui.formatChange
 import com.hossamelrifaei.boks.ui.initials
 import com.hossamelrifaei.boks.ui.isDueSoon
@@ -16,6 +17,12 @@ class HomeTextTest {
         assertEquals("BE", initials(" badr al  elrifaei "))
         assertEquals("S", initials("Sam"))
         assertEquals("", initials(""))
+    }
+
+    @Test
+    fun greetsByFirstName() {
+        assertEquals("Badr", firstName(" Badr Mohamed"))
+        assertEquals("test3", firstName("test3@example.com"))
     }
 
     @Test
