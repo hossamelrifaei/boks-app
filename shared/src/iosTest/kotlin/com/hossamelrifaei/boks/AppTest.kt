@@ -39,6 +39,11 @@ private class MemoryTokenStore : TokenStore {
     }
 }
 
+private const val EMPTY_HOME =
+    """{"displayName":"Sam Lee","portfolios":[],"insights":[],"actions":{"active":[],"history":[]}}"""
+private const val FULL_HOME =
+    """{"displayName":"Sam Lee","portfolios":[{"currency":"AED","propertyCount":7,"withoutValueCount":0,"totalValue":"59050000","totalPurchasePrice":"47300000","gain":"11750000","gainPercent":"24.8","annualRent":"2337960","averageYield":"4.0"}],"insights":[{"kind":"VACANT","propertyId":"p1","propertyName":"Marina flat","currency":"AED","amount":"90000","percent":null,"date":null}],"actions":{"active":[{"id":"a1","title":"Renew the lease","dueOn":"2020-01-15","completedAt":null}],"history":[]}}"""
+
 /** Uses the real screens with a pretend server. */
 @OptIn(ExperimentalTestApi::class)
 class AppTest {
@@ -63,6 +68,10 @@ class AppTest {
     private fun ComposeUiTest.press(label: String) =
         onNode(hasText(label) and hasClickAction()).performScrollTo().performClick()
 
+    /** The bottom bar does not scroll, so there is nothing to scroll to. */
+    private fun ComposeUiTest.pressTab(label: String) =
+        onNode(hasText(label) and hasClickAction()).performClick()
+
     private fun ComposeUiTest.waitFor(text: String) =
         waitUntilAtLeastOneExists(hasText(text), timeoutMillis = 10_000)
 
@@ -71,6 +80,7 @@ class AppTest {
         val app = container {
             when (it) {
                 "/auth/verify-email" -> TOKENS to HttpStatusCode.OK
+                "/home" -> EMPTY_HOME to HttpStatusCode.OK
                 "/me" -> USER to HttpStatusCode.OK
                 else -> "" to HttpStatusCode.Accepted
             }
@@ -90,12 +100,12 @@ class AppTest {
         press("Verify")
 
         waitFor("My properties")
-        press("Profile")
+        onNodeWithContentDescription("Profile").performClick()
         waitFor("sam@example.com")
         press("Log out")
         waitFor("Forgot password?")
         assertEquals(
-            listOf("POST /auth/register", "POST /auth/verify-email", "GET /me", "POST /auth/logout"),
+            listOf("POST /auth/register", "POST /auth/verify-email", "GET /home", "GET /me", "POST /auth/logout"),
             requests,
         )
     }
@@ -108,6 +118,7 @@ class AppTest {
         val app = container { path ->
             when (path) {
                 "/auth/login" -> TOKENS to HttpStatusCode.OK
+                "/home" -> EMPTY_HOME to HttpStatusCode.OK
                 "/properties" -> (if (saved) "[$property]" else "[]") to HttpStatusCode.OK
                 "/properties/p1" -> property to HttpStatusCode.OK
                 "/properties/p1/valuations" -> "[]" to HttpStatusCode.OK
@@ -142,6 +153,42 @@ class AppTest {
         press("Edit")
         waitFor("Edit property")
         waitFor("1,250,000")
+    }
+
+    @Test
+    fun homeShowsThePortfolioAndCompletesAnAction() = runComposeUiTest {
+        val app = container { path ->
+            when (path) {
+                "/auth/login" -> TOKENS to HttpStatusCode.OK
+                "/home" -> FULL_HOME to HttpStatusCode.OK
+                else -> "{}" to HttpStatusCode.OK
+            }
+        }
+        setContent { App(app) }
+
+        waitFor("Forgot password?")
+        type("Email", "sam@example.com")
+        type("Password", "a long password")
+        press("Log in")
+
+        waitFor("Welcome, Sam.")
+        listOf(
+            "AED 59,050,000",
+            "+AED 11,750,000",
+            "+24.8%",
+            "AED 2,337,960",
+            "Marina flat is empty. At your estimate, it could earn AED 90,000 a year.",
+            "Overdue since 15 Jan 2020",
+        ).forEach { onNodeWithText(it).assertExists() }
+
+        onNodeWithContentDescription("Renew the lease").performScrollTo().performClick()
+        waitUntil(timeoutMillis = 10_000) {
+            "PATCH /actions/a1" in requests && requests.count { it == "GET /home" } == 2
+        }
+        pressTab("News")
+        waitFor("Coming soon.")
+        pressTab("Home")
+        waitFor("Welcome, Sam.")
     }
 
     @Test

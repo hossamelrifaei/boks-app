@@ -65,6 +65,11 @@ internal fun formatGain(currency: String, bought: String, now: String): String {
     return "$sign${formatMoney(currency, amount)} ($sign${tenths / 10}.${tenths % 10}%)"
 }
 
+/** For example "+AED 350,000" or "-AED 500". */
+internal fun formatChange(currency: String, amount: String) =
+    if (amount.startsWith("-")) "-" + formatMoney(currency, amount.drop(1))
+    else "+" + formatMoney(currency, amount)
+
 /** Exact, unlike a Double. The server's largest amount still fits. */
 private fun thousandths(amount: String): Long =
     amount.substringBefore('.').toLong() * 1000 +

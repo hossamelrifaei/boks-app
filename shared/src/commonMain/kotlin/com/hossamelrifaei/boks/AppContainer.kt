@@ -2,6 +2,7 @@ package com.hossamelrifaei.boks
 
 import com.hossamelrifaei.boks.data.AccountRepository
 import com.hossamelrifaei.boks.data.ApiClient
+import com.hossamelrifaei.boks.data.HomeRepository
 import com.hossamelrifaei.boks.data.PropertyRepository
 import com.hossamelrifaei.boks.data.TokenStore
 import io.ktor.client.HttpClient
@@ -15,6 +16,7 @@ class AppContainer(
 ) {
     private val api = ApiClient(client, apiUrl, tokenStore)
 
+    val home = HomeRepository(api)
     val properties = PropertyRepository(api)
     val account = AccountRepository(
         api = api,

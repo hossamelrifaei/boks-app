@@ -103,6 +103,7 @@ private fun Details(property: Property) {
     }
     Line(Res.string.label_purchase_price, price?.let { formatMoney(property.currency, it) })
     Line(Res.string.label_purchase_date, property.purchaseDate?.let { dateText(it) })
+    Line(Res.string.label_annual_rent, property.annualRent?.let { formatMoney(property.currency, it) })
     Line(Res.string.label_current_value, value?.let { formatMoney(property.currency, it) })
     if (price != null && value != null) {
         Line(Res.string.label_gain, formatGain(property.currency, price, value))

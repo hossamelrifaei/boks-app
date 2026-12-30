@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -132,6 +133,7 @@ internal fun DateField(
     enabled: Boolean,
     onChange: (String) -> Unit,
     onClear: (() -> Unit)? = null,
+    allowFuture: Boolean = false,
 ) {
     var open by remember { mutableStateOf(false) }
     Column {
@@ -144,7 +146,7 @@ internal fun DateField(
 
     val picker = rememberDatePickerState(
         initialSelectedDateMillis = date?.let(::dateToMillis),
-        selectableDates = UntilToday,
+        selectableDates = if (allowFuture) DatePickerDefaults.AllDates else UntilToday,
     )
     DatePickerDialog(
         onDismissRequest = { open = false },

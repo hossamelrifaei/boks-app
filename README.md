@@ -22,4 +22,6 @@ Set the address of the live backend: `boks.apiUrl` in `gradle.properties` for An
 
 `./gradlew :shared:testAndroidHostTest`
 
+Fonts and icons: DM Sans, Instrument Serif and Lucide. Their licenses are in `licenses`.
+
 Based on the [KMP App Template](https://github.com/Kotlin/KMP-App-Template) by JetBrains (Apache License 2.0, see `LICENSE`).
