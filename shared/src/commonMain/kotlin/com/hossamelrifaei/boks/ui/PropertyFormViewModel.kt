@@ -34,6 +34,7 @@ data class PropertyFormUiState(
     val sizeSqft: String = "",
     val purchasePrice: String = "",
     val purchaseDate: String? = null,
+    val annualRent: String = "",
     val currentValue: String = "",
     /** False while an existing property is loading, or could not be loaded. */
     val ready: Boolean = true,
@@ -72,6 +73,7 @@ class PropertyFormViewModel(
                     sizeSqft = property.sizeSqm?.let { size -> sqmToSqft(size).toString() }.orEmpty(),
                     purchasePrice = property.purchasePrice?.let(::formatNumber).orEmpty(),
                     purchaseDate = property.purchaseDate,
+                    annualRent = property.annualRent?.let(::formatNumber).orEmpty(),
                     ready = true,
                 )
             }
@@ -100,6 +102,9 @@ class PropertyFormViewModel(
         form.purchasePrice.isNotBlank() && parseMoney(form.purchasePrice) == null ->
             Res.string.error_money
 
+        form.annualRent.isNotBlank() && parseMoney(form.annualRent) == null ->
+            Res.string.error_money
+
         form.currentValue.isNotBlank() && parseMoney(form.currentValue) == null ->
             Res.string.error_money
 
@@ -119,6 +124,7 @@ class PropertyFormViewModel(
         currency = currency,
         purchasePrice = parseMoney(purchasePrice),
         purchaseDate = purchaseDate,
+        annualRent = parseMoney(annualRent),
         currentValue = parseMoney(currentValue),
     )
 
@@ -136,6 +142,7 @@ class PropertyFormViewModel(
             sizeSqm = if (unchanged) savedSize else sqftToSqm(sizeSqft),
             purchasePrice = parseMoney(purchasePrice),
             purchaseDate = purchaseDate,
+            annualRent = parseMoney(annualRent),
         )
     }
 

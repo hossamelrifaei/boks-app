@@ -154,6 +154,8 @@ class ApiClient(
             is CreatePropertyRequest -> setBody(body)
             is UpdatePropertyRequest -> setBody(body)
             is SaveValuationRequest -> setBody(body)
+            is CreateActionRequest -> setBody(body)
+            is CompleteActionRequest -> setBody(body)
             else -> error("Add ${body::class.simpleName} to jsonBody")
         }
     }

@@ -1,6 +1,5 @@
 package com.hossamelrifaei.boks.ui
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -8,13 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.hossamelrifaei.boks.AppContainer
-import com.hossamelrifaei.boks.resources.Res
-import com.hossamelrifaei.boks.resources.app_title
-import com.hossamelrifaei.boks.resources.home_text
-import com.hossamelrifaei.boks.resources.my_properties
-import com.hossamelrifaei.boks.resources.profile
 import kotlinx.serialization.Serializable
-import org.jetbrains.compose.resources.stringResource
 
 @Serializable
 private object HomeRoute
@@ -41,7 +34,12 @@ fun SignedInFlow(container: AppContainer) {
     // Going back to a named screen, so a double tap cannot go back twice.
     NavHost(navigation, startDestination = HomeRoute) {
         composable<HomeRoute> {
-            HomeScreen({ open(PropertyListRoute) }, { open(ProfileRoute) })
+            HomeScreen(
+                viewModel { HomeViewModel(container.home) },
+                onProperties = { open(PropertyListRoute) },
+                onProperty = { open(PropertyRoute(it)) },
+                onProfile = { open(ProfileRoute) },
+            )
         }
         composable<ProfileRoute> {
             ProfileScreen(
@@ -59,12 +57,16 @@ fun SignedInFlow(container: AppContainer) {
         }
         composable<PropertyRoute> { entry ->
             val id = entry.toRoute<PropertyRoute>().id
-            val toList = { navigation.popBackStack<PropertyListRoute>(inclusive = false) }
+            // Opened from the list, or straight from the home screen.
+            val leave = {
+                navigation.popBackStack<PropertyListRoute>(inclusive = false) ||
+                    navigation.popBackStack<HomeRoute>(inclusive = false)
+            }
             PropertyScreen(
                 viewModel { PropertyViewModel(container.properties, id) },
                 onEdit = { open(PropertyFormRoute(id)) },
-                onDeleted = { toList() },
-                onBack = { toList() },
+                onDeleted = { leave() },
+                onBack = { leave() },
             )
         }
         composable<PropertyFormRoute> { entry ->
@@ -84,11 +86,3 @@ fun SignedInFlow(container: AppContainer) {
         }
     }
 }
-
-@Composable
-private fun HomeScreen(onProperties: () -> Unit, onProfile: () -> Unit) =
-    FormPage(stringResource(Res.string.app_title)) {
-        Text(stringResource(Res.string.home_text))
-        MainButton(Res.string.my_properties, busy = false, onProperties)
-        LinkButton(Res.string.profile, enabled = true, onProfile)
-    }

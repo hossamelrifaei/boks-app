@@ -24,6 +24,7 @@ data class Property(
     val currency: String,
     val purchasePrice: String?,
     val purchaseDate: String?,
+    val annualRent: String? = null,
     val currentValue: Valuation?,
 )
 
@@ -55,6 +56,7 @@ class CreatePropertyRequest(
     val currency: String,
     val purchasePrice: String?,
     val purchaseDate: String?,
+    val annualRent: String?,
     val currentValue: String?,
 )
 
@@ -69,6 +71,7 @@ class UpdatePropertyRequest(
     val sizeSqm: String?,
     val purchasePrice: String?,
     val purchaseDate: String?,
+    val annualRent: String?,
 )
 
 @Serializable

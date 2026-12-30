@@ -96,6 +96,11 @@ internal fun PropertyFormScreen(model: PropertyFormViewModel, isNew: Boolean, on
             onChange = { model.edit { copy(purchaseDate = it) } },
             onClear = { model.edit { copy(purchaseDate = null) } },
         )
+        MoneyField(
+            stringResource(Res.string.annual_rent_field, state.currency),
+            state.annualRent,
+            enabled,
+        ) { model.edit { copy(annualRent = it) } }
         // Later estimates are added on the property's own page, with a date.
         if (isNew) {
             MoneyField(

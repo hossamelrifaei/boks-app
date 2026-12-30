@@ -43,8 +43,6 @@
     <string name="error_password">Use 10 to 128 characters.</string>
     <string name="error_code">The code has 8 digits.</string>
     <string name="error_phone">Include the country code, like +628123456789.</string>
-    <string name="app_title">Boks</string>
-    <string name="home_text">All your properties in one place.</string>
     <string name="my_properties">My properties</string>
     <string name="add_property">Add property</string>
     <string name="edit_property">Edit property</string>
@@ -110,5 +108,77 @@
         <item>Oct</item>
         <item>Nov</item>
         <item>Dec</item>
+    </string-array>
+    <string name="annual_rent_field">Estimated yearly rent in %1$s (optional)</string>
+    <string name="label_annual_rent">Estimated yearly rent</string>
+    <string name="menu">Menu</string>
+    <string name="notifications">Actions due soon</string>
+    <string name="today">%1$s, %2$s %3$s, %4$s</string>
+    <string name="welcome">Welcome, %1$s.</string>
+    <string name="tagline">Your real-estate wealth, considered.</string>
+    <string name="my_portfolio">My portfolio</string>
+    <string name="your_estimates">Your estimates</string>
+    <string name="total_value">Total portfolio value</string>
+    <string name="total_value_in">Total value in %1$s</string>
+    <string name="since_purchase">since purchase</string>
+    <string name="total_purchase_price">Total purchase price</string>
+    <string name="annual_rent">Estimated annual rent</string>
+    <string name="average_yield">Average yield</string>
+    <string name="properties_count">Properties</string>
+    <string name="without_value">Not in the total, because they have no value yet: %1$s</string>
+    <string name="empty_portfolio">Add your first property to see your portfolio here.</string>
+    <string name="insights">Property insights</string>
+    <string name="insight_vacant">Vacant property.</string>
+    <string name="insight_vacant_text">%1$s is empty. At your estimate, it could earn %2$s a year.</string>
+    <string name="insight_vacant_no_rent">%1$s is empty. Add its yearly rent to see what it could earn.</string>
+    <string name="insight_update">Time for a new estimate.</string>
+    <string name="insight_update_text">%1$s was last valued on %2$s.</string>
+    <string name="insight_update_none">%1$s has no estimated value yet.</string>
+    <string name="insight_gain">Growing well.</string>
+    <string name="insight_gain_text">%1$s is worth %2$s more than you paid for it.</string>
+    <string name="have_a_look">Have a look</string>
+    <string name="insight_source">From your own data · %1$s / %2$s</string>
+    <string name="attention">Attention</string>
+    <string name="action_center">Action center</string>
+    <string name="add">Add</string>
+    <string name="active">Active</string>
+    <string name="history">History</string>
+    <string name="no_active">Nothing to do. Add reminders such as a lease renewal.</string>
+    <string name="no_history">Finished actions appear here.</string>
+    <string name="due">Due %1$s</string>
+    <string name="overdue">Overdue since %1$s</string>
+    <string name="add_action">Add an action</string>
+    <string name="action_title">What needs doing?</string>
+    <string name="action_due">Due date (optional)</string>
+    <string name="error_action">Enter up to 200 characters.</string>
+    <string name="delete">Delete</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_launches">New launches</string>
+    <string name="tab_ai">AI</string>
+    <string name="tab_news">News</string>
+    <string name="tab_pro">Pro</string>
+    <string name="coming_soon">Coming soon.</string>
+    <string-array name="months_long">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+    <string-array name="weekdays">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
     </string-array>
 </resources>
